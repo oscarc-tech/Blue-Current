@@ -1,0 +1,397 @@
+/*
+ * BlueCurrent Swim & Dive Stylesheet
+ *
+ * This stylesheet defines the layout, typography, color palette and responsive
+ * behavior for the BlueCurrent Swim &amp; Dive website. All pages link to this
+ * file so that the entire site can be styled consistently. To meet the
+ * Signature Assignment rubric requirements, the styles are grouped by
+ * component with comments for easy maintenance. CSS variables establish a
+ * unified color scheme and spacing system. Media queries ensure the pages
+ * remain readable on devices of different sizes, and subtle animations
+ * provide visual interest without distraction.
+ */
+
+/* Root variables define the site‐wide color palette and spacing. Adjust
+   these values to update the overall appearance. */
+:root {
+  --primary: #014b86;    /* deep navy blue for navigation and accents */
+  --secondary: #f0f8ff;  /* very light blue for backgrounds */
+  --accent: #08a0e6;     /* bright cyan for buttons and highlights */
+  --text: #1a1a1a;       /* near black for primary text */
+  --white: #ffffff;
+  --max-width: 1200px;
+  --gap: 1.5rem;
+}
+
+/* Global element resets */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--secondary);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Utility container to center content and constrain widths */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gap);
+  padding-right: var(--gap);
+  box-sizing: border-box;
+}
+
+/* Header / banner styling */
+header.header {
+  position: relative;
+  color: var(--white);
+  text-align: center;
+  padding: 4rem 0;
+  /* Banner background image defined in markup via inline style or fallback */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Overlay to dim the banner image for legibility */
+header.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 0;
+}
+
+header.header .header-inner {
+  position: relative;
+  z-index: 1;
+  animation: floatWave 3s ease-in-out infinite alternate;
+}
+
+header.header .badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 2rem;
+}
+
+header.header .site-title {
+  margin: 0.5rem 0 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+header.header .site-subtitle {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* Navigation bar styles */
+.navbar {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.navbar .brand {
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.navbar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+.navbar li {
+  margin: 0;
+}
+
+.navbar a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 0.3rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a[aria-current="page"] {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+/* Section headings */
+.section h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+/* Form styling for the contact page */
+form {
+  margin-top: 1.5rem;
+  max-width: 600px;
+}
+
+form label {
+  display: block;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+  box-sizing: border-box;
+  background-color: var(--white);
+}
+
+form textarea {
+  resize: vertical;
+}
+
+form .btn {
+  margin-top: 1rem;
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.3rem;
+  color: var(--white);
+  background-color: var(--accent);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+form .btn:hover {
+  background-color: var(--primary);
+}
+
+/* List styling for services page */
+main ol {
+  counter-reset: item;
+  padding-left: 1.5rem;
+}
+
+main ol > li {
+  position: relative;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+}
+
+main ol > li::before {
+  content: counter(item) ".";
+  counter-increment: item;
+  position: absolute;
+  left: -1rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+main ol ul {
+  list-style: disc;
+  margin-top: 0.5rem;
+  margin-left: 1rem;
+  padding-left: 1rem;
+  color: var(--text);
+}
+
+/* Card / product grid for offerings or home pages */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+
+.card {
+  background-color: var(--white);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover img {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+.card-content {
+  padding: 1rem;
+  flex-grow: 1;
+}
+
+.card-content h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+.card-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.card-content .price {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Styling for pricing tables */
+table.pricing {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--gap);
+  background-color: var(--white);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+table.pricing thead {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+table.pricing th,
+table.pricing td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+table.pricing tbody tr:nth-child(odd) {
+  background-color: var(--secondary);
+}
+
+table.pricing tbody tr:hover {
+  background-color: #e6f2fa;
+}
+
+/* Footer styles */
+footer {
+  margin-top: 2rem;
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+  header.header {
+    padding: 3rem 0;
+  }
+  header.header .site-title {
+    font-size: 2rem;
+  }
+  .nav-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar ul {
+    flex-direction: column;
+    width: 100%;
+    padding-top: 0.5rem;
+    gap: 0.5rem;
+  }
+  .navbar li {
+    width: 100%;
+  }
+  .navbar a {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  header.header .site-title {
+    font-size: 1.6rem;
+  }
+  header.header .site-subtitle {
+    font-size: 0.95rem;
+  }
+  .card img {
+    height: 150px;
+  }
+  table.pricing th,
+  table.pricing td {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Keyframe animation for header text subtle movement */
+@keyframes floatWave {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}

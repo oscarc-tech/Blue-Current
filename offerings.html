@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop &amp; Offerings | BlueCurrent Swim &amp; Dive</title>
+  <meta name="description" content="Explore our full range of swimming and diving products and training packages.">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header class="header" role="banner" style="background-image: url('images/banner_hero.svg');">
+    <div class="header-inner container">
+      <span class="badge">Oscar Chien · BlueCurrent Swim &amp; Dive</span>
+      <h1 class="site-title">Shop &amp; Offerings</h1>
+      <p class="site-subtitle">Discover our products, kits and packages for all your swim &amp; dive needs.</p>
+    </div>
+  </header>
+  <nav class="navbar" aria-label="Primary">
+    <div class="nav-inner container">
+      <div class="brand">BlueCurrent</div>
+      <ul role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="offerings.html" aria-current="page">Shop &amp; Offerings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="services.html">Services</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="section container" id="content">
+    <h2>Our Products</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="images/goggles_pool.svg" alt="Swimming goggles" />
+        <div class="card-content">
+          <h3>Swimming Goggles</h3>
+          <p>Anti-fog lenses and comfortable fit to help you see clearly in the water.</p>
+          <p class="price">$20</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/kickboard_photo.svg" alt="Kickboard" />
+        <div class="card-content">
+          <h3>Kickboard</h3>
+          <p>Build leg strength and improve your kicking technique with our durable boards.</p>
+          <p class="price">$25</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/wetsuit_openwater.svg" alt="Wetsuit" />
+        <div class="card-content">
+          <h3>Wetsuit</h3>
+          <p>Stay warm and streamlined in open water with our premium neoprene suits.</p>
+          <p class="price">$89</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/reef_diver.svg" alt="Dive computer" />
+        <div class="card-content">
+          <h3>Dive Computer</h3>
+          <p>Monitor depth, time and decompression status for safe diving.</p>
+          <p class="price">$199</p>
+        </div>
+      </div>
+    </div>
+    <h2>Bundle Pricing</h2>
+    <table class="pricing">
+      <thead>
+        <tr>
+          <th>Package</th>
+          <th>Includes</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Starter Kit</td>
+          <td>Goggles, Swim Fins, Kickboard</td>
+          <td>$75</td>
+        </tr>
+        <tr>
+          <td>Dive Kit</td>
+          <td>Wetsuit, Snorkel, Dive Computer</td>
+          <td>$350</td>
+        </tr>
+        <tr>
+          <td>Complete Kit</td>
+          <td>All above items</td>
+          <td>$495</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="y"></span> BlueCurrent Swim &amp; Dive · <a href="index.html">Home</a></p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

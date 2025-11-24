@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | BlueCurrent Swim &amp; Dive</title>
+  <meta name="description" content="Support and maintenance services offered by BlueCurrent Swim &amp; Dive." />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+
+<body>
+  <header class="header" role="banner" style="background-image: url('images/banner_hero.svg');">
+    <div class="header-inner container">
+      <span class="badge">Oscar Chien · BlueCurrent Swim &amp; Dive</span>
+      <h1 class="site-title">Support &amp; Services</h1>
+      <p class="site-subtitle">Explore our available programs and support offerings.</p>
+    </div>
+  </header>
+
+  <nav class="navbar" aria-label="Primary">
+    <div class="nav-inner container">
+      <div class="brand">BlueCurrent</div>
+      <ul role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="offerings.html">Shop &amp; Offerings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="section container" id="content">
+    <h2>Available Support Categories</h2>
+    <!-- Ordered list of major categories with unordered lists for specific offerings -->
+    <ol>
+      <li>Training Programs
+        <ul>
+          <li>Adult Lessons: Mon–Fri, 6–8 AM</li>
+          <li>Youth Swim Clinics: Sat–Sun, 10–2 PM</li>
+          <li>Open Water Workshops: Sat, 4–6 PM</li>
+        </ul>
+      </li>
+      <li>Equipment Maintenance
+        <ul>
+          <li>Mask &amp; Snorkel Cleaning: Weekdays, 9–5</li>
+          <li>Wetsuit Repairs: Mon–Thu, 12–4</li>
+          <li>Dive Computer Calibration: Fri, 10–1 PM</li>
+        </ul>
+      </li>
+      <li>Local Partnerships
+        <ul>
+          <li>SeaDive Club Boston — Meets every Friday, 7 PM</li>
+          <li>Blue Harbor Hotel &amp; Pool Access Discounts</li>
+          <li>Nutrition &amp; Fitness Counseling: By appointment</li>
+        </ul>
+      </li>
+    </ol>
+  </main>
+
+  <footer role="contentinfo">
+    <div class="container">
+      <p>&copy; <span id="y"></span> BlueCurrent Swim &amp; Dive · <a href="index.html">Home</a> · <a href="offerings.html">Offerings</a></p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

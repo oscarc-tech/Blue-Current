@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | BlueCurrent Swim &amp; Dive</title>
+  <meta name="description" content="BlueCurrent Swim &amp; Dive – your destination for quality swimming and diving equipment, training and services.">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <header class="header" role="banner" style="background-image: url('images/banner_hero.svg');">
+    <div class="header-inner container">
+      <span class="badge">Oscar Chien · BlueCurrent Swim &amp; Dive</span>
+      <h1 class="site-title">Welcome to BlueCurrent</h1>
+      <p class="site-subtitle">Your one-stop shop for swim &amp; dive gear and training programs.</p>
+    </div>
+  </header>
+  <nav class="navbar" aria-label="Primary">
+    <div class="nav-inner container">
+      <div class="brand">BlueCurrent</div>
+      <ul role="list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="offerings.html">Shop &amp; Offerings</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="services.html">Services</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main class="section container" id="content">
+    <h2>Featured Categories</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="images/kickboard_photo.svg" alt="Kickboard for training" />
+        <div class="card-content">
+          <h3>Swim Training</h3>
+          <p>Quality training gear like kickboards, fins, and goggles to improve your skills.</p>
+          <p class="price">Starting at $25</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/wetsuit_openwater.svg" alt="Open water wetsuit" />
+        <div class="card-content">
+          <h3>Open Water</h3>
+          <p>Wetsuits and gear for open water adventures and long-distance swimming.</p>
+          <p class="price">Starting at $89</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="images/reef_diver.svg" alt="Diver exploring reef" />
+        <div class="card-content">
+          <h3>Dive Essentials</h3>
+          <p>Everything you need for scuba diving, from masks to dive computers.</p>
+          <p class="price">Starting at $110</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="y"></span> BlueCurrent Swim &amp; Dive · <a href="offerings.html">Offerings</a></p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
